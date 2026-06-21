@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Text Analytics & Word Frequency Analysis System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Text Analytics &amp; Word Frequency Analysis System</h1>
+    <p class="subtitle">Upload text, see ranked word-frequency reports, and explore cross-document analytics.</p>
+  </header>
+
+  <main>
+
+    <!-- ============== UPLOAD SECTION ============== -->
+    <section class="card">
+      <h2>1. Upload / Paste Text</h2>
+      <form id="upload-form">
+        <label for="title">Title (optional)</label>
+        <input type="text" id="title" name="title" placeholder="e.g. Speech transcript">
+
+        <label for="file">Upload a .txt file</label>
+        <input type="file" id="file" name="uploaded_file" accept=".txt">
+
+        <div class="or-divider">— OR —</div>
+
+        <label for="text">Paste text directly</label>
+        <textarea id="text" name="text" rows="6" placeholder="Paste a paragraph or dataset here..."></textarea>
+
+        <button type="submit">Analyze</button>
+      </form>
+      <p id="upload-status" class="status"></p>
+    </section>
+
+    <!-- ============== DOCUMENT LIST ============== -->
+    <section class="card">
+      <h2>2. Uploaded Documents</h2>
+      <button id="refresh-list-btn" class="secondary-btn">Refresh List</button>
+      <table id="document-table">
+        <thead>
+          <tr><th>ID</th><th>Title</th><th>Status</th><th>Total Words</th><th>Unique Words</th><th>Uploaded</th><th></th></tr>
+        </thead>
+        <tbody><!-- filled by JS --></tbody>
+      </table>
+    </section>
+
+    <!-- ============== SELECTED DOCUMENT REPORT ============== -->
+    <section class="card" id="report-section" hidden>
+      <h2>3. Ranked Word Frequency Report — <span id="report-doc-title"></span></h2>
+      <table>
+        <thead><tr><th>Rank</th><th>Word</th><th>Count</th></tr></thead>
+        <tbody id="report-table-body"><!-- filled by JS --></tbody>
+      </table>
+    </section>
+
+    <!-- ============== CROSS-DOCUMENT ANALYTICS ============== -->
+    <section class="card">
+      <h2>4. Analytics Across All Documents</h2>
+      <button id="load-analytics-btn" class="secondary-btn">Load Analytics</button>
+
+      <div id="summary-box" class="summary-grid"><!-- filled by JS --></div>
+
+      <h3>Top Words Overall</h3>
+      <table>
+        <thead><tr><th>Word</th><th>Total Count</th><th># Documents</th></tr></thead>
+        <tbody id="top-words-body"><!-- filled by JS --></tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Django REST Framework + PostgreSQL backend &middot; Vanilla HTML/CSS/JS frontend</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

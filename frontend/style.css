@@ -1,0 +1,152 @@
+/* style.css
+   ----------
+   Plain CSS, no frameworks. Kept simple and well-commented so it's easy
+   to read/modify -- matches the "vanilla, no build tools" requirement.
+*/
+
+:root {
+  --primary: #2f6fed;
+  --primary-dark: #1f4fb0;
+  --bg: #f4f6fb;
+  --card-bg: #ffffff;
+  --border: #e1e5ee;
+  --text: #1d2230;
+  --muted: #6b7280;
+  --success: #1d9d6c;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+.subtitle { margin: 0; opacity: 0.9; }
+
+main {
+  max-width: 900px;
+  margin: -28px auto 40px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: 0 4px 14px rgba(20, 30, 60, 0.06);
+}
+
+.card h2 { margin-top: 0; font-size: 1.2rem; }
+
+form { display: flex; flex-direction: column; gap: 10px; }
+
+label { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-top: 6px; }
+
+input[type="text"], input[type="file"], textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+textarea { resize: vertical; }
+
+.or-divider {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin: 4px 0;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+button[type="submit"] {
+  background: var(--primary);
+  color: white;
+  margin-top: 8px;
+}
+button[type="submit"]:hover { background: var(--primary-dark); }
+
+.secondary-btn {
+  background: #eef1fb;
+  color: var(--primary-dark);
+  margin-bottom: 14px;
+}
+.secondary-btn:hover { background: #dde4fa; }
+
+.status { font-size: 0.9rem; color: var(--muted); min-height: 1.2em; }
+.status.success { color: var(--success); }
+.status.error { color: #d33; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+th { color: var(--muted); font-weight: 600; }
+
+tr:hover td { background: #f8f9fe; }
+
+.view-btn {
+  background: var(--primary);
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.summary-item {
+  background: #f8f9fe;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  text-align: center;
+}
+
+.summary-item .value { font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); }
+.summary-item .label { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 20px;
+}
